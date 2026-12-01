@@ -1,0 +1,103 @@
+.section {
+  padding: clamp(56px, 9vw, 112px) 0;
+  border-top: 0;
+  background-image: var(--hairline);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-color: #08080a;
+}
+
+.inner {
+  display: grid;
+  gap: clamp(28px, 5vw, 56px);
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  align-items: center;
+}
+
+.title {
+  font-size: clamp(2.7rem, 6.2vw, 4.5rem);
+  font-weight: 600;
+}
+
+.corridor {
+  margin-top: 14px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.lead {
+  margin-top: 12px;
+  max-width: 50ch;
+  color: var(--muted);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.pill {
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.pill:hover {
+  border-color: rgba(var(--accent-rgb), 0.6);
+}
+
+.pillOn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.mapWrap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+/* Dark-styled Google map: invert the light tiles, then rotate hue back so roads stay readable */
+.map {
+  width: 100%;
+  height: clamp(320px, 52vw, 480px);
+  border: 0;
+  filter: invert(92%) hue-rotate(180deg) saturate(0.75) contrast(0.92) brightness(0.95);
+}
+
+.caption {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  max-width: calc(100% - 28px);
+  padding: 7px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: rgba(5, 5, 5, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.82rem;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+@media (min-width: 980px) {
+  .inner {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}

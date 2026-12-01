@@ -1,0 +1,80 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.control input,
+.control select,
+.control textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  background: #08080a;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 1rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.control textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.control select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+.control select:invalid {
+  color: var(--muted);
+}
+
+.control select option {
+  background: #0d0d0f;
+  color: var(--text);
+}
+
+.control input::placeholder,
+.control textarea::placeholder {
+  color: #6b6b73;
+}
+
+.control input:focus,
+.control select:focus,
+.control textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18);
+}
+
+.invalid input,
+.invalid select,
+.invalid textarea {
+  border-color: var(--danger);
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.error {
+  font-size: 0.82rem;
+  color: var(--danger);
+}
