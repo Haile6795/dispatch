@@ -41,7 +41,7 @@ export default function ClientPage() {
   return (
     <>
       <PreviewBanner key={client.slug} businessName={client.businessName} />
-      <Navbar client={client} />
+      <Navbar key={client.slug} client={client} />
       <main>
         <Hero key={client.slug} client={client} />
         <ServicesGrid client={client} />

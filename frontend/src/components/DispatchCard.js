@@ -346,7 +346,7 @@ export default function DispatchCard({ client }) {
 
       <div className={styles.submitRow}>
         <Button type="submit" size="lg" block disabled={status === 'sending'}>
-          {status === 'sending' ? 'Sending dispatch…' : `Send dispatch to ${client.businessName}`}
+          {status === 'sending' ? 'Sending dispatch…' : 'Send dispatch now'}
         </Button>
         <Button href={smsHref} variant="ghost" block>
           Send via SMS app

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import styles from './PreviewBanner.module.css';
 import Modal from './Modal';
 import Button from './Button';
+import { PROVIDER } from '../data/provider';
 
 const INCLUDED = [
   {
@@ -38,7 +39,10 @@ export default function PreviewBanner({ businessName }) {
         <div className={styles.inner}>
           <span className={styles.dot} aria-hidden="true" />
           <p className={styles.text}>
-            Live Interactive Preview built for <strong>{businessName}</strong> by Hider Technology
+            Live Interactive Preview built for <strong>{businessName}</strong> by{' '}
+            <a className={styles.link} href={PROVIDER.url} target="_blank" rel="noopener noreferrer">
+              {PROVIDER.name}
+            </a>
           </p>
           <Button variant="ghost" size="sm" onClick={() => setOpen(true)}>
             What’s included

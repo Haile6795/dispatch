@@ -63,3 +63,12 @@
   font-weight: 600;
   text-underline-offset: 4px;
 }
+
+.providerLink {
+  color: var(--muted);
+  text-underline-offset: 3px;
+}
+
+.providerLink:hover {
+  color: var(--accent);
+}

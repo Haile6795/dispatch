@@ -194,7 +194,7 @@ function layout({ badge, heading, intro, rowsHtml, buttonsHtml, footer }) {
       </tr>
       <tr><td style="padding:0 28px;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0">${rowsHtml}</table></td></tr>
       <tr><td style="padding:22px 28px 8px;">${buttonsHtml}</td></tr>
-      <tr><td style="padding:12px 28px 26px;color:#6B6B73;font-size:12px;line-height:1.5;">${esc(footer)}</td></tr>
+      <tr><td style="padding:12px 28px 26px;color:#6B6B73;font-size:12px;line-height:1.5;">${esc(footer).replace('Hider Technology', '<a href="https://flow.hdama.org/" style="color:#9A9AA2;text-decoration:underline;">Hider Technology</a>')}</td></tr>
     </table>
   </body>
 </html>`;
@@ -291,7 +291,7 @@ app.post('/api/dispatch', rateLimit, async (req, res) => {
       lowAccuracy ? 'WARNING: GPS accuracy is low. Confirm the exact location by phone.' : null,
       notes ? `Notes: ${notes}` : null,
       '',
-      `Sent from the live interactive preview built for ${businessName} by Hider Technology.`,
+      `Sent from the live interactive preview built for ${businessName} by Hider Technology (https://flow.hdama.org/).`,
     ]
       .filter((line) => line !== null)
       .join('\n');
@@ -373,7 +373,7 @@ app.post('/api/fleet-inquiry', rateLimit, async (req, res) => {
       `Yard / location: ${yardLocation || 'Not provided'}`,
       notes ? `Notes: ${notes}` : null,
       '',
-      `Sent from the live interactive preview built for ${businessName} by Hider Technology.`,
+      `Sent from the live interactive preview built for ${businessName} by Hider Technology (https://flow.hdama.org/).`,
     ]
       .filter((line) => line !== null)
       .join('\n');

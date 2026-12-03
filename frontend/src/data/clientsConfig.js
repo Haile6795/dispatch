@@ -21,7 +21,10 @@
  *
  * Optional fields
  *   legalName      Registered business name shown in the footer
- *   monogram       Letters in the navbar logo mark (defaults to initials)
+ *   monogram       Letters in the navbar badge when there is no logo image
+ *   logo           Path to a logo in public/, e.g. "/logos/dsd-logo.png"
+ *   hideNameWithLogo  true if the logo image already contains the business name
+ *   logoOnPlate    true to place a dark logo on a light plate so it stays visible
  *   hours          Short hours label, e.g. "Open 24 hours"
  *   facebookUrl    Link shown in the footer
  *   about          Short paragraph shown beside the reviews
@@ -35,12 +38,15 @@ const clientsConfig = [
     businessName: 'DSD Mobile Diesel Repair',
     legalName: 'DSD Repair LLC',
     monogram: 'DSD',
+    logo: '/logos/dsd-logo.png',
+    hideNameWithLogo: false,
+    logoOnPlate: false,
     hours: 'Open 24 hours',
     facebookUrl: 'https://www.facebook.com/profile.php?id=61571901512073',
     tagline: '24/7 Mobile Heavy Truck, Trailer, Agricultural & Construction Equipment Repair',
     phoneDisplay: '(512) 887-2186',
     phoneRaw: '+15128872186',
-    ownerEmail: 'haileplus12@gmail.com',
+    ownerEmail: 'sburke895@gmail.com',
     primaryCity: 'New Braunfels, TX',
     corridorLabel: 'I-35 Corridor • New Braunfels to San Antonio & Austin County',
     serviceAreas: [

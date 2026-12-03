@@ -12,14 +12,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 12px;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 12px var(--gutter);
+  padding: 10px var(--gutter);
 }
 
 .brand {
   display: flex;
+  flex: 0 1 auto;
   align-items: center;
   gap: 12px;
   min-width: 0;
@@ -42,29 +43,52 @@
   letter-spacing: 0.04em;
 }
 
+.logoWrap {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+.plate {
+  padding: 4px 9px;
+  border-radius: 10px;
+  background: #f5f5f7;
+}
+
+.logoImg {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+}
+
 .name {
-  font-family: var(--font-display);
-  font-size: 1.7rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
+  min-width: 0;
   overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .links {
   display: none;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 
 .link {
-  padding: 8px 14px;
+  padding: 10px 14px;
   border-radius: 8px;
   color: var(--muted);
   font-size: 0.92rem;
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
   transition: color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -75,8 +99,17 @@
 
 .actions {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+}
+
+.callText {
+  display: none;
+}
+
+.callShort {
+  display: inline;
 }
 
 .burger {
@@ -84,9 +117,9 @@
   flex-direction: column;
   justify-content: center;
   gap: 6px;
-  width: 42px;
-  height: 42px;
-  padding: 0 11px;
+  width: 46px;
+  height: 46px;
+  padding: 0 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.04);
@@ -110,25 +143,53 @@
 
 .menu {
   display: grid;
-  padding: 6px var(--gutter) 16px;
+  padding: 4px var(--gutter) 14px;
   border-top: 1px solid var(--border);
 }
 
 .menuLink {
-  padding: 14px 4px;
+  display: flex;
+  align-items: center;
+  min-height: 52px;
   border-bottom: 1px solid var(--border);
   color: var(--text);
   font-weight: 500;
   text-decoration: none;
 }
 
-.callText {
-  display: none;
+/* Very small phones: the logo carries the brand, the name would crowd the buttons */
+@media (max-width: 419px) {
+  .nameWithLogo {
+    display: none;
+  }
+
+  .logoImg {
+    max-width: 130px;
+  }
 }
 
-@media (min-width: 480px) {
+@media (min-width: 420px) {
+  .name {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 560px) {
+  .callShort {
+    display: none;
+  }
+
   .callText {
     display: inline;
+  }
+
+  .logoImg {
+    height: 44px;
+    max-width: 200px;
+  }
+
+  .name {
+    font-size: 1.7rem;
   }
 }
 
@@ -140,5 +201,9 @@
   .burger,
   .menu {
     display: none;
+  }
+
+  .inner {
+    gap: 20px;
   }
 }

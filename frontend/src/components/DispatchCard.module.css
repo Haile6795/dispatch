@@ -41,7 +41,7 @@
 
 .coords {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
   gap: 10px;
   margin: 0;
 }
@@ -237,4 +237,20 @@
 .rough strong,
 .approximate strong {
   color: var(--accent);
+}
+
+@media (max-width: 479px) {
+  .card {
+    padding: 18px;
+    gap: 18px;
+    border-radius: 18px;
+  }
+
+  .gps {
+    padding: 12px;
+  }
+
+  .readout {
+    padding: 12px;
+  }
 }

@@ -1,6 +1,7 @@
 import React from 'react';
 import styles from './Footer.module.css';
 import Button from './Button';
+import { PROVIDER } from '../data/provider';
 
 export default function Footer({ client }) {
   return (
@@ -34,7 +35,11 @@ export default function Footer({ client }) {
         </ul>
 
         <p className={styles.legal}>
-          © {new Date().getFullYear()} {client.legalName || client.businessName}. Live interactive preview by Hider Technology.
+          © {new Date().getFullYear()} {client.legalName || client.businessName}. Live interactive preview by{' '}
+          <a className={styles.providerLink} href={PROVIDER.url} target="_blank" rel="noopener noreferrer">
+            {PROVIDER.name}
+          </a>
+          .
         </p>
       </div>
     </footer>
