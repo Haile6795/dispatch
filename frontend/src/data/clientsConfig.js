@@ -46,7 +46,7 @@ const clientsConfig = [
     tagline: '24/7 Mobile Heavy Truck, Trailer, Agricultural & Construction Equipment Repair',
     phoneDisplay: '(512) 887-2186',
     phoneRaw: '+15128872186',
-    ownerEmail: 'haileplus12@gmail.com',
+    ownerEmail: 'sburke895@gmail.com,',
     primaryCity: 'New Braunfels, TX',
     corridorLabel: 'I-35 Corridor • New Braunfels to San Antonio & Austin County',
     serviceAreas: [
